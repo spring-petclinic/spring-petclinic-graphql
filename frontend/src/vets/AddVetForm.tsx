@@ -58,7 +58,9 @@ export default function AddVetForm({ onFinish }: AddVetFormProps) {
         input: {
           firstName,
           lastName,
-          specialtyIds: specialtyIds || [],
+          // <select multiple> delivers the selected values as strings, but the
+          // GraphQL schema expects Int (graphql-java does not coerce Strings to Int)
+          specialtyIds: (specialtyIds || []).map((id) => Number(id)),
         },
       },
     });
