@@ -378,7 +378,7 @@ class ClinicRepositorySpringDataJpaTests {
         owners = this.ownerRepository.findBy(filter, c -> c.
             limit(5)
             .sortBy(Sort.by("lastName"))
-            .scroll(ScrollPosition.offset(1)));
+            .scroll(ScrollPosition.offset(0)));
         assertThat(owners.size()).isEqualTo(2);
         assertThat(owners.getContent().get(0).getId()).isEqualTo(2);
         assertThat(owners.getContent().get(1).getId()).isEqualTo(4);
