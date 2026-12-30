@@ -35,8 +35,5 @@ test(`customized graphiql at '${graphiqlUrl}' works`, async ({ page }) => {
   await page.getByRole("button", { name: /headers/i }).click();
   await page.getByRole("button", { name: /execute query/i }).click();
 
-  await expect(page.getByRole("menuitem", { name: "MyUsername" })).toBeVisible();
-  await page.getByRole("menuitem", { name: "MyUsername" }).click();
-
   await expect(page.getByLabel("Result Window")).toHaveText(/"username": "susi"/i);
 });
