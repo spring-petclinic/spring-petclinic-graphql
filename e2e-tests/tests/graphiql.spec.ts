@@ -33,7 +33,16 @@ test(`customized graphiql at '${graphiqlUrl}' works`, async ({ page }) => {
   `);
 
   await page.getByRole("button", { name: /headers/i }).click();
+
+  const myUsernameMenuItem = page.getByRole("menuitem", { name: "MyUsername" });
+  const resultWindow = page.getByLabel("Result Window");
+
   await page.getByRole("button", { name: /execute query/i }).click();
 
-  await expect(page.getByLabel("Result Window")).toHaveText(/"username": "susi"/i);
+  await expect(myUsernameMenuItem.or(resultWindow.getByText(/"username": "susi"/i))).toBeVisible();
+  if (await myUsernameMenuItem.isVisible()) {
+    await myUsernameMenuItem.click();
+  }
+
+  await expect(resultWindow).toHaveText(/"username": "susi"/i);
 });
