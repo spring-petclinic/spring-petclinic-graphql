@@ -1,0 +1,6 @@
+query AllPetTypes {
+  pettypes {
+    id
+    name
+  }
+}

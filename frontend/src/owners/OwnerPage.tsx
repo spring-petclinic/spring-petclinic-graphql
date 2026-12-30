@@ -1,5 +1,6 @@
 import { useParams } from "react-router-dom";
 import NewVisitPanel from "./NewVisitPanel";
+import EditPetForm from "./EditPetForm";
 import Button from "@/components/Button";
 import Heading from "@/components/Heading";
 import PageLayout from "@/components/PageLayout";
@@ -11,13 +12,14 @@ import {
 } from "@/generated/graphql-types";
 import { invariant } from "@apollo/client/utilities/globals";
 import Link from "@/components/Link.tsx";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Section, SectionHeading } from "@/components/Section.tsx";
 import { produce } from "immer";
 
 export default function OwnerPage() {
   const { ownerId } = useParams<{ ownerId: string }>();
   invariant(ownerId, "Missing param ownerId");
+  const [editingPetId, setEditingPetId] = useState<number | null>(null);
 
   const { loading, data, error, subscribeToMore } =
     useFindOwnerWithPetsAndVisitsQuery({
@@ -104,8 +106,15 @@ export default function OwnerPage() {
               <Heading level="3">
                 {pet.name} ({pet.type.name}, * {pet.birthDate})
               </Heading>
-              <Button type="link">Edit {pet.name}</Button>
+              {editingPetId !== pet.id && (
+                <Button type="link" onClick={() => setEditingPetId(pet.id)}>
+                  Edit {pet.name}
+                </Button>
+              )}
             </SectionHeading>
+            {editingPetId === pet.id && (
+              <EditPetForm pet={pet} onFinish={() => setEditingPetId(null)} />
+            )}
             {pet.visits.visits.length ? (
               <Table
                 labels={["Visit Date", "Treating vet", "Description"]}
