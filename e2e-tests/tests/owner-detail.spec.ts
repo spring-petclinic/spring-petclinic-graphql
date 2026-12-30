@@ -54,3 +54,33 @@ petclinicTest("add visit", async ({ context, page, loginPage, tableModel }) => {
   //  should automatically be visible in second browser tab
   await secondLuckyVisitsTable.expectTableRowContent(oldVisitCount, "2024/08/20", "Linda Douglas", description);
 });
+
+petclinicTest("edit pet", async ({ page, loginPage }) => {
+  await page.goto("/owners/2"); // "Betty Davis"
+  await loginPage.login("susi", "susi", /Owners - Betty Davis/);
+
+  const basilSection = page.getByRole("region", { name: /visits of basil/i });
+  await expect(basilSection.getByRole("heading", { name: /Basil \(Hamster, \* 2012\/08\/06\)/i })).toBeVisible();
+
+  await basilSection.getByRole("button", { name: /Edit Basil/i }).click();
+
+  const editForm = page.getByRole("region", { name: /Edit pet Basil/i });
+  await expect(editForm).toBeVisible();
+  await editForm.getByLabel(/^Name$/i).fill("Basil Jr");
+  await editForm.getByLabel(/Birth Date/i).fill("2013-09-07");
+  await editForm.getByLabel(/Type/i).selectOption({ label: "Dog" });
+  await editForm.getByRole("button", { name: /save/i }).click();
+
+  const updatedSection = page.getByRole("region", { name: /visits of basil jr/i });
+  await expect(updatedSection.getByRole("heading", { name: /Basil Jr \(Dog, \* 2013\/09\/07\)/i })).toBeVisible();
+
+  // Restore original values so repeated test runs stay idempotent
+  await updatedSection.getByRole("button", { name: /Edit Basil Jr/i }).click();
+  const restoreForm = page.getByRole("region", { name: /Edit pet Basil Jr/i });
+  await restoreForm.getByLabel(/^Name$/i).fill("Basil");
+  await restoreForm.getByLabel(/Birth Date/i).fill("2012-08-06");
+  await restoreForm.getByLabel(/Type/i).selectOption({ label: "Hamster" });
+  await restoreForm.getByRole("button", { name: /save/i }).click();
+
+  await expect(basilSection.getByRole("heading", { name: /Basil \(Hamster, \* 2012\/08\/06\)/i })).toBeVisible();
+});
