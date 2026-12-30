@@ -22,15 +22,17 @@ function NavLogo() {
 
 type NavBarProps = {
   nav?: React.ReactElement;
+  mobileMenuButton?: React.ReactElement;
   mobileMenu?: React.ReactElement;
 };
-export function NavBar({ nav, mobileMenu }: NavBarProps) {
+export function NavBar({ nav, mobileMenuButton, mobileMenu }: NavBarProps) {
   return (
     <nav className="bg-spr-green-light">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between">
           <NavLogo />
           {nav}
+          {mobileMenuButton}
         </div>
       </div>
       {mobileMenu}
@@ -43,15 +45,42 @@ type NavLinkProps = {
   children: React.ReactNode;
   exact?: boolean;
 };
-function NavLink({ children, to }: NavLinkProps) {
+function NavLink({ children, to, exact }: NavLinkProps) {
   return (
     <RouterNavLink
       to={to}
+      end={exact}
       className={({ isActive }) =>
         clsx(
-          "h-12  px-4 py-2 text-sm font-bold uppercase text-spr-black hover:border-spr-green  hover:bg-spr-white",
+          "h-12 px-4 py-2 text-sm font-bold uppercase text-spr-black hover:border-spr-green hover:bg-spr-white",
           isActive || "border-t-4 border-spr-green-light",
-          isActive && "border-t-4  border-spr-green  bg-spr-white",
+          isActive && "border-t-4 border-spr-green bg-spr-white",
+        )
+      }
+    >
+      {children}
+    </RouterNavLink>
+  );
+}
+
+type MobileNavLinkProps = {
+  to: string;
+  children: React.ReactNode;
+  exact?: boolean;
+  onClick?: () => void;
+};
+function MobileNavLink({ children, to, exact, onClick }: MobileNavLinkProps) {
+  return (
+    <RouterNavLink
+      to={to}
+      end={exact}
+      onClick={onClick}
+      className={({ isActive }) =>
+        clsx(
+          "block border-l-4 px-3 py-2 text-base font-bold uppercase text-spr-black hover:border-spr-green hover:bg-spr-white",
+          isActive
+            ? "border-spr-green bg-spr-white"
+            : "border-transparent bg-transparent",
         )
       }
     >
@@ -64,6 +93,9 @@ export function DefaultNavBar() {
   const handleSignOut = useLogout();
   const { username, fullname } = useCurrentUser();
   const [profileMenuOpen, setProfileMenuOpen] = React.useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
+
+  const closeMobileMenu = () => setMobileMenuOpen(false);
 
   return (
     <NavBar
@@ -119,45 +151,94 @@ export function DefaultNavBar() {
           </div>
         </div>
       }
-      mobileMenu={
-        <div className="hidden md:hidden">
-          <div className="space-y-1 px-2 pb-3 pt-2 sm:px-3">
-            <a
-              href="#"
-              className="text-white block rounded-md bg-gray-900 px-3 py-2 text-base font-medium"
-            >
-              Home
-            </a>
-
-            <a
-              href="#"
-              className="hover:text-white block rounded-md px-3 py-2 text-base font-medium text-gray-300 hover:bg-gray-700"
-            >
-              Owners
-            </a>
-
-            <a
-              href="#"
-              className="hover:text-white block rounded-md px-3 py-2 text-base font-medium text-gray-300 hover:bg-gray-700"
-            >
-              Veterinarians
-            </a>
-
-            <a
-              href="#"
-              className="hover:text-white block rounded-md px-3 py-2 text-base font-medium text-gray-300 hover:bg-gray-700"
-            >
-              Specialities
-            </a>
-
-            <a
-              href="#"
-              className="hover:text-white block rounded-md px-3 py-2 text-base font-medium text-gray-300 hover:bg-gray-700"
-            >
-              Reports
-            </a>
-          </div>
+      mobileMenuButton={
+        <div className="flex items-center md:hidden">
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((open) => !open)}
+            className="inline-flex items-center justify-center rounded-md p-2 text-spr-black hover:bg-spr-white focus:outline-none focus:ring-2 focus:ring-inset focus:ring-spr-green"
+            aria-controls="mobile-menu"
+            aria-expanded={mobileMenuOpen}
+            aria-label={mobileMenuOpen ? "Close main menu" : "Open main menu"}
+          >
+            {mobileMenuOpen ? (
+              <svg
+                className="h-6 w-6"
+                fill="none"
+                viewBox="0 0 24 24"
+                strokeWidth="2"
+                stroke="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M6 18L18 6M6 6l12 12"
+                />
+              </svg>
+            ) : (
+              <svg
+                className="h-6 w-6"
+                fill="none"
+                viewBox="0 0 24 24"
+                strokeWidth="2"
+                stroke="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"
+                />
+              </svg>
+            )}
+          </button>
         </div>
+      }
+      mobileMenu={
+        mobileMenuOpen ? (
+          <div
+            id="mobile-menu"
+            className="border-t border-spr-green/20 bg-spr-green-light md:hidden"
+          >
+            <div className="space-y-1 px-2 pb-3 pt-2">
+              <MobileNavLink to="/" exact onClick={closeMobileMenu}>
+                Home
+              </MobileNavLink>
+              <MobileNavLink to="/owners" onClick={closeMobileMenu}>
+                Owners
+              </MobileNavLink>
+              <MobileNavLink to="/vets" onClick={closeMobileMenu}>
+                Veterinarians
+              </MobileNavLink>
+            </div>
+            {!!username && (
+              <div className="border-t border-spr-green/20 px-4 py-3">
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-3">
+                    <ProfileImage
+                      url={`/images/${username}.png`}
+                      alt={`Profile image of ${username}`}
+                    />
+                    <span className="text-sm text-spr-black">
+                      Signed in as <b>{fullname}</b>
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    className="rounded-md bg-spr-white px-3 py-1.5 text-sm font-semibold text-spr-black hover:bg-gray-100"
+                    onClick={() => {
+                      closeMobileMenu();
+                      handleSignOut();
+                    }}
+                  >
+                    Sign out
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+        ) : undefined
       }
     />
   );
