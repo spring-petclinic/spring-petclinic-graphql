@@ -76,7 +76,7 @@ export default function OwnersPage() {
           <Table
             title={`Owners`}
             actions={
-              <div>
+              <div className="flex shrink-0 gap-1">
                 <Button
                   type="primary"
                   aria-label={"Order owners by lastname, ascending"}

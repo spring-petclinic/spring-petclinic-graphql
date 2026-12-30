@@ -19,14 +19,14 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(function Input(
       <div className="col-span-3 sm:col-span-2">
         <label className="block">
           {label}
-          <div className="mt-1 flex rounded-md shadow-sm">
+          <div className="mt-1 flex gap-2">
             <input
               ref={ref}
               type={type}
               name={name}
               id={id}
               disabled={disabled}
-              className="focus:ring-3 flex-1 hover:border-spr-green focus:border-spr-green focus:ring-spr-green"
+              className="focus:ring-3 min-w-0 flex-1 rounded-md shadow-sm hover:border-spr-green focus:border-spr-green focus:ring-spr-green"
               {...rest}
             />
             {action}

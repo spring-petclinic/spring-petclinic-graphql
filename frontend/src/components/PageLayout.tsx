@@ -14,7 +14,7 @@ export default function PageLayout({
   narrow,
 }: PageLayoutProps) {
   const maxWith = narrow ? "max-w-2xl" : "max-w-7xl";
-  const className = `${maxWith} mx-auto py-6 sm:px-6 lg:px-8`;
+  const className = `${maxWith} mx-auto px-4 py-6 sm:px-6 lg:px-8`;
   return (
     <div>
       <DefaultNavBar />
@@ -30,7 +30,7 @@ export function AnonymousPageLayout({
   narrow,
 }: PageLayoutProps) {
   const maxWith = narrow ? "max-w-2xl" : "max-w-7xl";
-  const className = `${maxWith} mx-auto py-6 sm:px-6 lg:px-8`;
+  const className = `${maxWith} mx-auto px-4 py-6 sm:px-6 lg:px-8`;
   return (
     <div>
       <NavBar />
