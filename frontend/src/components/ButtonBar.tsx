@@ -13,8 +13,8 @@ export default function ButtonBar({
     align === "right"
       ? "justify-end"
       : align === "center"
-      ? "justify-center"
-      : ""
+        ? "justify-center"
+        : ""
   }`;
   return <div className={className}>{children}</div>;
 }

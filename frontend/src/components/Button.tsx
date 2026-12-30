@@ -17,9 +17,7 @@ export default function Button({
 }: ButtonProps) {
   const className = clsx(
     type === "primary" &&
-      `rounded border border-spr-green bg-spr-green px-3.5 py-1.5 font-medium uppercase text-spr-white hover:bg-spr-green-dark
-      disabled:cursor-default disabled:border-spr-green-light disabled:bg-spr-green-light disabled:text-gray-400
-      `,
+      `rounded border border-spr-green bg-spr-green px-3.5 py-1.5 font-medium uppercase text-spr-white hover:bg-spr-green-dark disabled:cursor-default disabled:border-spr-green-light disabled:bg-spr-green-light disabled:text-gray-400`,
     type === "secondary" &&
       "rounded border border-gray-500 bg-gray-50 px-3.5 py-1.5 font-medium uppercase text-spr-black hover:border-spr-green hover:bg-spr-green-dark hover:text-spr-white",
     type === "link" &&

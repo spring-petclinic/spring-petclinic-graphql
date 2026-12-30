@@ -72,8 +72,8 @@ export default function AddVetForm({ onFinish }: AddVetFormProps) {
   const errorMsg = error
     ? error.message
     : data && "error" in data.result
-    ? `Saving failed: ${data.result.error}`
-    : null;
+      ? `Saving failed: ${data.result.error}`
+      : null;
 
   return (
     <Section>

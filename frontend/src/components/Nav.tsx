@@ -109,7 +109,7 @@ export function DefaultNavBar() {
             <NavLink to="/vets">Veterinarians</NavLink>
             <div className="ml-4 flex items-center md:ml-6">
               {!!username && (
-                <div className="relative ml-3 ">
+                <div className="relative ml-3">
                   <div className="">
                     <button
                       onClick={() => setProfileMenuOpen(!profileMenuOpen)}

@@ -15,10 +15,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v6
 
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
         name: Install pnpm
         with:
-          version: 8
+          version: 10
           run_install: false
 
       - name: Install Node.js
@@ -33,7 +33,7 @@ jobs:
       - name: Build application
         run: pnpm build
       - name: Archive artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: graphiql-dist
           path: ./petclinic-graphiql/dist/
@@ -54,7 +54,7 @@ jobs:
       - name: Clear embedded graphiql
         run: rm -rf backend/src/main/resources/ui/graphiql
       - name: Download graphiql
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: graphiql-dist
           path: backend/src/main/resources/ui/graphiql
@@ -65,7 +65,7 @@ jobs:
       - name: Export docker image
         run: docker save spring-petclinic/petclinic-graphql-backend:0.0.1 | gzip > petclinic-graphql-backend.tar.gz
       - name: Archive artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: petclinic-backend-docker
           path: petclinic-graphql-backend.tar.gz
@@ -81,10 +81,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v6
 
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
         name: Install pnpm
         with:
-          version: 8
+          version: 10
           run_install: false
 
       - name: Install Node.js
@@ -105,7 +105,7 @@ jobs:
       - name: Export frontend docker image
         run: docker save spring-petclinic/petclinic-graphql-frontend:0.0.1 | gzip > ../petclinic-graphql-frontend.tar.gz
       - name: Archive artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: petclinic-frontend-docker
           path: petclinic-graphql-frontend.tar.gz
@@ -118,10 +118,10 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v6
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
         name: Install pnpm
         with:
-          version: 8
+          version: 10
           run_install: false
       - name: Install Node.js
         uses: actions/setup-node@v6
@@ -130,12 +130,12 @@ jobs:
           cache: pnpm
           cache-dependency-path: ./e2e-tests/pnpm-lock.yaml
       - name: Download backend Docker image
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: petclinic-backend-docker
           path: petclinic-backend-docker
       - name: Download frontend Docker image
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: petclinic-frontend-docker
           path: petclinic-frontend-docker
@@ -172,7 +172,7 @@ jobs:
         working-directory: ./e2e-tests
         run: pnpm test:docker-compose
       - name: Upload Playwright report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         if: always()
         with:
           name: playwright-report
