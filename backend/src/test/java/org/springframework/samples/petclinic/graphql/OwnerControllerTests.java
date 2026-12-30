@@ -33,7 +33,7 @@ public class OwnerControllerTests extends AbstractClinicGraphqlTests{
         // language=GraphQL
         var query = """
             query {
-                owners(first: 5, after:"T18z") { edges { node { id } } }
+                owners(first: 5, after:"T18y") { edges { node { id } } }
             }
             """;
 
@@ -55,7 +55,7 @@ public class OwnerControllerTests extends AbstractClinicGraphqlTests{
         var query = """
             query {
                 owners(first: 3,
-                       after: "T180",
+                       after: "T18z",
                        order: [{field: lastName}])
                        { edges { node { id lastName firstName } } }
             }
@@ -76,7 +76,7 @@ public class OwnerControllerTests extends AbstractClinicGraphqlTests{
         var query = """
             query {
                 owners(first: 3,
-                       after: "T180",
+                       after: "T18z",
                        order: [{field: lastName}, {field:firstName, direction:DESC}])
                        { edges { node { id lastName firstName } } }
             }
@@ -99,7 +99,7 @@ public class OwnerControllerTests extends AbstractClinicGraphqlTests{
                 owners(first: 10, order:
                        [{field: lastName}]
                        filter: {lastName: "du"},
-                       after: "T18x")
+                       after: "T18w")
                        { edges { node { id lastName firstName } } }
             }
             """;
@@ -119,7 +119,7 @@ public class OwnerControllerTests extends AbstractClinicGraphqlTests{
             query {
                 owners(first: 10,
                        filter: {lastName: "du"},
-                       after: "T18x")
+                       after: "T18w")
                        { edges { node { id lastName firstName } } }
             }
             """;

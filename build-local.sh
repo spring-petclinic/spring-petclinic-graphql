@@ -1,4 +1,5 @@
-#! /bin/bash
+#!/bin/bash
+set -e
 
 cd petclinic-graphiql && rm -rf ./dist && pnpm build && pnpm copy-to-backend && cd ..
 
@@ -8,5 +9,4 @@ cd frontend && rm -rf ./dist && pnpm build && docker build . --tag spring-petcli
 
 echo "Docker images have been built"
 echo "You can run the docker-compose file with"
-echo "docker-compose -f docker-compose-petclinic.yml up -d"
-
+echo "docker compose -f docker-compose-petclinic.yml up -d"

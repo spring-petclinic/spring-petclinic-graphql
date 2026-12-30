@@ -1,7 +1,6 @@
-version: "3"
 services:
   petclinic_graphql_db:
-    image: postgres:16.1-alpine
+    image: postgres:18.4-alpine
     command: ["postgres", "-c", "log_statement=all"]
     container_name: petclinic_graphql_db
     environment:

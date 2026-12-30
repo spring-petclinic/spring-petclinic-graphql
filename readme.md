@@ -5,9 +5,9 @@ This PetClinic example uses [Spring for GraphQL](https://github.com/spring-proje
 It implements a [GraphQL API](http://graphql.org/) for the PetClinic and
 provides an example Frontend for the API.
 
-Versions currently in use are **Spring Boot 3.2.x** and **Spring for GraphQL 1.2.x**.
+Versions currently in use are **Spring Boot 4.2.x** and **Spring for GraphQL 2.1.x**.
 
-[![Java CI with Maven](https://github.com/spring-petclinic/spring-petclinic-graphql/actions/workflows/maven-build.yml/badge.svg)](https://github.com/spring-petclinic/spring-petclinic-graphql/actions/workflows/maven-build.yml)
+[![Build and Test Application](https://github.com/spring-petclinic/spring-petclinic-graphql/actions/workflows/build-app.yml/badge.svg)](https://github.com/spring-petclinic/spring-petclinic-graphql/actions/workflows/build-app.yml)
 
 [![Open in Gitpod](https://gitpod.io/button/open-in-gitpod.svg)](https://gitpod.io/#https://github.com/spring-petclinic/spring-petclinic-graphql)
 
@@ -81,7 +81,7 @@ using maven from the root folder of the repository:
 
 Note: the server runs on port **9977**, so make sure, this port is available.
 
-- Note: you need to have docker installed. `docker-compose` needs to be in your path
+- Note: you need to have Docker installed (`docker compose` needs to be available)
 - On startup the server uses [Spring Boot docker compose support](https://docs.spring.io/spring-boot/docs/current/reference/htmlsingle/#features.docker-compose) to run the required postgres database
 
 ## Running the frontend
@@ -100,7 +100,7 @@ pnpm install
 
 pnpm codegen
 
-pnpm start
+pnpm dev
 ```
 
 The running frontend can be accessed on [http://localhost:3080](http://localhost:3080).
@@ -192,7 +192,7 @@ The following query should return two items, but we have more then two owners in
   query {
     owners(
       first: 2
-      after: "T18y"
+      after: "T18x"
       filter: { lastName: "d" }
       order: [{ field: lastName }, { field: firstName, direction: DESC }]
     ) {
