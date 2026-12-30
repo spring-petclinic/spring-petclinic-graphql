@@ -132,7 +132,66 @@ public class OwnerControllerTests extends AbstractClinicGraphqlTests{
         ;
     }
 
+    @Test
+    public void addOwner_shouldCreateOwner() {
+        // language=GraphQL
+        var mutation = """
+            mutation {
+                addOwner(input: {
+                    firstName: "Claire"
+                    lastName: "Moreau"
+                    address: "12 Rue Victor Hugo"
+                    city: "Lyon"
+                    telephone: "+33 4 72 00 00 00"
+                }) {
+                    owner {
+                        id
+                        firstName
+                        lastName
+                        city
+                        telephone
+                    }
+                }
+            }
+            """;
 
+        userRoleGraphQlTester.document(mutation)
+            .execute()
+            .path("addOwner.owner.id").hasValue()
+            .path("addOwner.owner.firstName").entity(String.class).isEqualTo("Claire")
+            .path("addOwner.owner.lastName").entity(String.class).isEqualTo("Moreau")
+            .path("addOwner.owner.city").entity(String.class).isEqualTo("Lyon")
+            .path("addOwner.owner.telephone").entity(String.class).isEqualTo("+33 4 72 00 00 00");
+    }
 
+    @Test
+    public void updateOwner_shouldUpdateFields() {
+        // language=GraphQL
+        var mutation = """
+            mutation {
+                updateOwner(input: {
+                    ownerId: 1
+                    city: "Verona"
+                    address: "42 Updated Way"
+                }) {
+                    owner {
+                        id
+                        firstName
+                        lastName
+                        city
+                        address
+                    }
+                }
+            }
+            """;
+
+        userRoleGraphQlTester.document(mutation)
+            .execute()
+            .path("updateOwner.owner.id").entity(Integer.class).isEqualTo(1)
+            .path("updateOwner.owner.firstName").entity(String.class).isEqualTo("George")
+            .path("updateOwner.owner.lastName").entity(String.class).isEqualTo("Franklin")
+            .path("updateOwner.owner.city").entity(String.class).isEqualTo("Verona")
+            .path("updateOwner.owner.address").entity(String.class).isEqualTo("42 Updated Way");
+    }
 
 }

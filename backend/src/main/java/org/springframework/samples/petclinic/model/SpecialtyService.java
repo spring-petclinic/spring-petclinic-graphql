@@ -5,7 +5,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
 
-import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotBlank;
 
 @Service
 @Validated
@@ -19,7 +19,7 @@ public class SpecialtyService {
     }
 
     @Transactional
-    public Specialty addSpecialty(@NotEmpty  String name) {
+    public Specialty addSpecialty(@NotBlank String name) {
         Specialty specialty = new Specialty();
         specialty.setName(name);
         specialtyRepository.save(specialty);
@@ -27,7 +27,7 @@ public class SpecialtyService {
     }
 
     @Transactional
-    public Specialty updateSpecialty(int specialtyId, @NotEmpty String newName) {
+    public Specialty updateSpecialty(int specialtyId, @NotBlank String newName) {
         Specialty specialty = specialtyRepository.findById(specialtyId).orElseThrow();
         specialty.setName(newName);
         specialtyRepository.save(specialty);

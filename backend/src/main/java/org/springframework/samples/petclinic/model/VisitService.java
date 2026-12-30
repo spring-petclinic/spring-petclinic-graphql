@@ -7,7 +7,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
 
-import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import java.time.LocalDate;
 import java.util.Optional;
@@ -26,7 +26,7 @@ public class VisitService {
     }
 
     @Transactional
-    public Visit addVisit(int petId, @NotEmpty String description, @NotNull LocalDate date, Optional<Integer> vetId) {
+    public Visit addVisit(int petId, @NotBlank String description, @NotNull LocalDate date, Optional<Integer> vetId) {
         Pet pet = petRepository.findById(petId).orElseThrow();
 
         Visit visit = new Visit();
