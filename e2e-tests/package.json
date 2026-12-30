@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
+  "packageManager": "pnpm@10.34.10",
   "scripts": {
     "test": "playwright test",
     "test:ui": "playwright test --ui",
@@ -17,6 +18,6 @@
     "@types/node": "^22.20.8"
   },
   "dependencies": {
-    "uuid": "^9.0.1"
+    "uuid": "^11.1.0"
   }
 }
